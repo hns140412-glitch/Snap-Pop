@@ -47,6 +47,9 @@ const path=require('node:path');
    await page.click('#nextBtn');
    await page.waitForTimeout(250);
  }
+ // 탐험 마무리 (badges 2026-11-30): optional lines, then 기록 마치기 keeps the old destination (성장)
+ await page.waitForSelector('#snapEnd:not([hidden])',{timeout:8000});
+ await page.click('#endDone');
  await page.waitForFunction(()=>document.getElementById('growth')?.classList.contains('active'),{timeout:8000});
  const saved=await page.evaluate(async()=>{
    const records=await get('records')||[],gems=await get('gems')||{};

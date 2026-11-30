@@ -26,6 +26,9 @@ test('Snap active exploration blocks safe update and completion reopens it',asyn
   await expect(page.locator('#nextBtn')).toHaveText('탐험 완료');
   await page.locator('#answer').fill('표현 완성');
   await page.locator('#nextBtn').click();
+  // 탐험 마무리 (badges 2026-11-30): 기록 마치기 keeps the old destination (성장)
+  await expect(page.locator('#snapEnd')).toBeVisible();
+  await page.locator('#endDone').click();
   await expect(page.locator('#growth')).toHaveClass(/active/);
   const finalState=await page.evaluate(async()=>{
     const active=await new Promise((resolve,reject)=>{
